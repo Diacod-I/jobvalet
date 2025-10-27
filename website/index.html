@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobValet - Setup Your Job Search</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 JobValet</h1>
+            <p class="tagline">The one Chrome Extension you'll need for finding and filling out job applications on the fly.</p>
+        </header>
+
+        <div class="privacy-notice">
+            🔒 <strong>Privacy First:</strong> All data stays on your device. No servers, no tracking.
+        </div>
+
+        <form id="configForm">
+            <section class="form-section">
+                <h2>1. Target Roles</h2>
+                <div class="input-group">
+                    <label for="roles">Job Titles (comma-separated)</label>
+                    <input type="text" id="roles" placeholder="Software Engineer, Data Engineer, Product Manager" required>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>2. Seniority Level</h2>
+                <div class="input-group">
+                    <label for="seniority">Level</label>
+                    <select id="seniority" required>
+                        <option value="">Select Level</option>
+                        <option value="Intern">Intern</option>
+                        <option value="L3">L3 / Entry</option>
+                        <option value="L4">L4 / Mid</option>
+                        <option value="L5">L5 / Senior</option>
+                        <option value="L6">L6 / Staff</option>
+                        <option value="Principal">Principal+</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>3. Target Companies</h2>
+                <div class="input-group">
+                    <label>Quick Bundles</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="bundle" value="FAANG"> FAANG (Google, Apple, Meta, Amazon, Netflix)</label>
+                        <label><input type="checkbox" name="bundle" value="Finance"> Finance (Goldman, JPMorgan, Citadel, Jane Street)</label>
+                        <label><input type="checkbox" name="bundle" value="Startups"> Hot Startups (OpenAI, Anthropic, Scale, Databricks)</label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="customCompanies">Or Add Custom Domains</label>
+                    <input type="text" id="customCompanies" placeholder="stripe.com, shopify.com, notion.so">
+                    <small>Comma-separated domains</small>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>4. Location Preferences</h2>
+                <div class="input-group">
+                    <label for="location">Location / Remote</label>
+                    <input type="text" id="location" placeholder="Remote, San Francisco, New York">
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>5. Advanced Settings</h2>
+                <div class="input-group">
+                    <label for="maxTargets">Max Jobs to Scan</label>
+                    <input type="number" id="maxTargets" value="20" min="5" max="50">
+                </div>
+            </section>
+
+            <button type="submit" class="btn-primary">Generate Config File</button>
+        </form>
+
+        <footer>
+            <p>Built for the 2025 Google Chrome Built-In AI Challenge</p>
+            <p>After generating your config, install the JobValet Chrome Extension and import this file.</p>
+        </footer>
+    </div>
+
+    <script src="config-generator.js"></script>
+</body>
+</html>
